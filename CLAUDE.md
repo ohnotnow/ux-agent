@@ -1,9 +1,9 @@
 # ux-agent — notes for Claude
 
 Skills + a guarded sub-agent that drive a browser (playwright-cli) against
-a locally-running web app to produce bug videos, user-guide videos, and
-cold UX journey reports. The README covers the what; this file is the
-working knowledge that took a day to learn.
+a locally-running web app to produce bug videos, user-guide videos, cold UX
+journey reports, and walkthroughs of finished work. The README covers the
+what; this file is the working knowledge that took a day to learn.
 
 **Session start:** `ant foundation` (the project's vision + principles) and
 `ait ready` (what's next — the render CLI is the standing P1). Both tools
@@ -27,6 +27,14 @@ are initialised here.
   examples/user-guides/<slug>/doc.yaml` for each slug) and ship them in
   the same commit. render.py lives in a skill dir, so the `.claude/skills`
   re-copy rule above applies to it too.
+- `all-done/report.py` imports `STYLESHEET` and `md` from
+  `user-guide-video/render.py`, so the look lives in one place. Renaming
+  either breaks it, and the two skills have to be installed side by side.
+- `examples/all-done/unscannable-machines/index.html` is genuine `report.py`
+  output. After a change to `report.py` or `render.py`'s styles, rebuild it:
+  `uv run claude/skills/all-done/report.py
+  examples/all-done/unscannable-machines/report.yaml`. Its `report.yaml` was
+  reworded for the public, so don't copy the original back over it.
 
 ## Testing the skills
 

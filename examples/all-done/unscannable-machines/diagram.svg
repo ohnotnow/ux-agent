@@ -1,0 +1,22 @@
+<svg viewBox="0 0 1120 590" role="img" aria-label="The new form saves a machine with a cannot_be_scanned flag. Machine's status reads that flag, and the list, overview, machine page, export and MCP tools each handle it. An import clears it.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+
+  <g class="new"><rect x="10" y="10" width="110" height="34" rx="4"/><text x="65" y="32" text-anchor="middle">New</text></g>
+  <g class="changed"><rect x="135" y="10" width="110" height="34" rx="4"/><text x="190" y="32" text-anchor="middle">Changed</text></g>
+
+  <g class="new"><rect x="10" y="150" width="270" height="76" rx="4"/><text x="28" y="182">UnscannableMachineForm</text><text class="detail" x="28" y="206">add, edit and remove by hand</text></g>
+  <g class="changed"><rect x="10" y="400" width="270" height="76" rx="4"/><text x="28" y="432">ImportInventory</text><text class="detail" x="28" y="456">the agent reports after all</text></g>
+
+  <g class="changed"><rect x="430" y="256" width="250" height="100" rx="4"/><text x="448" y="288">Machine</text><text class="detail" x="448" y="312">cannot_be_scanned, description</text><text class="detail" x="448" y="336">status() checks the flag first</text></g>
+
+  <path d="M280 188 H355 V288 H426"/><text class="detail" x="292" y="176">sets the flag</text>
+  <path d="M280 438 H355 V326 H426"/><text class="detail" x="292" y="462">clears the flag</text>
+
+  <g class="changed"><rect x="830" y="60" width="280" height="76" rx="4"/><text x="848" y="92">MachineList</text><text class="detail" x="848" y="116">counts are Unknown, not 0</text></g>
+  <g class="changed"><rect x="830" y="162" width="280" height="76" rx="4"/><text x="848" y="194">Overview</text><text class="detail" x="848" y="218">a line of its own, outside the verdict</text></g>
+  <g class="new"><rect x="830" y="264" width="280" height="76" rx="4"/><text x="848" y="296">unscannable-machine-page</text><text class="detail" x="848" y="320">MachinePage shows this view instead</text></g>
+  <g class="new"><rect x="830" y="366" width="280" height="76" rx="4"/><text x="848" y="398">exports/unscannable-machine</text><text class="detail" x="848" y="422">MachineExport uses this instead</text></g>
+  <g class="changed"><rect x="830" y="468" width="280" height="76" rx="4"/><text x="848" y="500">FindMachines, CountMachines</text><text class="detail" x="848" y="524">left out of software searches</text></g>
+
+  <path d="M680 306 H755 V98 H826"/><path d="M680 306 H755 V200 H826"/><path d="M680 306 H826"/><path d="M680 306 H755 V404 H826"/><path d="M680 306 H755 V506 H826"/>
+</svg>

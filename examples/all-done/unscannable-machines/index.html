@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machines we can&#x27;t scan, and who listening programs run as</title>
+<style>:root {
+  --brand-blue: #011451;
+  --brand-dark-blue: #005398;
+  --brand-blue-80: #344374;
+  --brand-blue-60: #677297;
+  --brand-blue-40: #99a1b9;
+  --brand-blue-20: #ccd0dc;
+  --brand-blue-10: #e6e7ee;
+
+  --brand-ink: #1a1a1a;
+  --brand-text: #323232;
+  --brand-muted: #666666;
+  --brand-rule: #cccccc;
+  --brand-panel: #f5f5f5;
+  --brand-panel-edge: #e6e6e6;
+
+  --brand-paper: #ffffff;
+  --brand-highlight: #ffdd00;
+  --brand-arrow: #c5413a;
+
+  --font-body: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 56px;
+  --space-11: 64px;
+  --space-12: 96px;
+
+  --measure: 72ch;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: 17px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--brand-text);
+  background: var(--brand-paper);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+  max-width: 80ch;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px) clamp(40px, 6vw, 80px);
+}
+
+/* --- masthead: full-viewport-bleed navy ribbon --- */
+.page-head {
+  background: var(--brand-blue);
+  color: #fff;
+  width: 100%;
+  margin-bottom: var(--space-9);
+}
+.page-head-inner {
+  max-width: 80ch;
+  margin: 0 auto;
+  padding: var(--space-6) clamp(20px, 4vw, 48px);
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+}
+.page-heading {
+  font-family: var(--font-body);
+  color: #fff;
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 1.15;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* --- body --- */
+.page-body { font-size: 1rem; }
+
+p, ul, ol, dl, blockquote, table, pre {
+  max-width: var(--measure);
+}
+
+p { margin: 0 0 var(--space-5); }
+
+strong { font-weight: 700; color: var(--brand-ink); }
+em { font-style: italic; }
+
+/* --- the guide intro, set as a lede --- */
+.intro p {
+  font-size: 1.1rem;
+  color: var(--brand-ink);
+  line-height: 1.55;
+}
+
+/* --- headings --- */
+h2, h3, h4, h5, h6 {
+  font-family: var(--font-body);
+  color: var(--brand-blue);
+  line-height: 1.15;
+  margin: 0;
+  font-feature-settings: "kern", "liga";
+}
+
+h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.55rem);
+  font-weight: 700;
+  margin: var(--space-10) 0 var(--space-4);
+}
+
+h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--brand-ink);
+  margin: var(--space-6) 0 var(--space-2);
+}
+
+h5, h6 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--brand-muted);
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+/* --- numbered step circles --- */
+.step-number {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  line-height: 1.6rem;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-right: var(--space-3);
+  vertical-align: 0.14em;
+}
+
+/* --- step videos --- */
+video {
+  display: block;
+  width: 100%;
+  max-width: var(--measure);
+  margin: var(--space-4) 0 var(--space-6);
+  border: 1px solid var(--brand-panel-edge);
+  background: var(--brand-ink);
+}
+
+/* --- links --- */
+a {
+  color: var(--brand-dark-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  text-decoration-color: rgba(0, 83, 152, 0.4);
+  transition: text-decoration-color 160ms ease, color 160ms ease;
+}
+a:hover {
+  text-decoration-color: var(--brand-dark-blue);
+  color: var(--brand-blue);
+}
+a:focus-visible {
+  outline: 3px solid var(--brand-highlight);
+  outline-offset: 2px;
+  text-decoration: none;
+  background: var(--brand-highlight);
+  color: var(--brand-blue);
+}
+
+/* --- lists with the corporate arrow accent --- */
+ul, ol { margin: 0 0 var(--space-5); padding: 0; }
+
+ul { list-style: none; padding-left: 0; }
+ul > li {
+  position: relative;
+  padding-left: 1.65em;
+  margin-bottom: var(--space-3);
+}
+ul > li::before {
+  content: "\2192";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-arrow);
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1.6;
+}
+ul ul, ol ul { margin-top: var(--space-3); margin-bottom: var(--space-3); }
+ul ul > li::before { color: var(--brand-blue-60); }
+
+ol {
+  list-style: none;
+  counter-reset: guide-ol;
+  padding-left: 0;
+}
+ol > li {
+  position: relative;
+  padding-left: 2em;
+  margin-bottom: var(--space-3);
+  counter-increment: guide-ol;
+}
+ol > li::before {
+  content: counter(guide-ol) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--brand-blue);
+  font-weight: 700;
+  min-width: 1.5em;
+}
+
+li > p { margin-bottom: var(--space-2); }
+li > p:last-child { margin-bottom: 0; }
+
+/* --- definition lists --- */
+dl { margin: 0 0 var(--space-5); }
+dt {
+  font-weight: 700;
+  color: var(--brand-blue);
+  margin-top: var(--space-3);
+}
+dd { margin: 0 0 var(--space-2) 0; padding-left: var(--space-4); }
+
+/* --- horizontal rule --- */
+hr {
+  border: none;
+  border-top: 1px solid var(--brand-rule);
+  margin: var(--space-9) 0;
+  max-width: var(--measure);
+}
+
+/* --- blockquote: light-grey panel --- */
+blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-5) var(--space-6);
+  background: var(--brand-panel);
+  border: 1px solid var(--brand-panel-edge);
+  color: var(--brand-ink);
+  font-size: 1rem;
+  position: relative;
+}
+blockquote p { margin-bottom: var(--space-3); }
+blockquote p:last-child { margin-bottom: 0; }
+blockquote::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--brand-arrow);
+  margin-bottom: var(--space-3);
+}
+
+/* --- code --- */
+code, pre, kbd, samp { font-family: var(--font-mono); font-size: 0.92em; }
+code {
+  background: var(--brand-blue-10);
+  padding: 0.1em 0.35em;
+  border-radius: 2px;
+  color: var(--brand-blue);
+}
+pre {
+  background: var(--brand-panel);
+  border: 1px solid var(--brand-panel-edge);
+  padding: var(--space-4);
+  overflow-x: auto;
+  margin: var(--space-5) 0;
+  line-height: 1.5;
+  color: var(--brand-ink);
+}
+pre code { background: none; padding: 0; color: inherit; font-size: 0.95em; }
+
+/* --- tables --- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: var(--space-6) 0;
+  font-size: 0.95rem;
+}
+thead th {
+  text-align: left;
+  font-weight: 700;
+  color: #fff;
+  background: var(--brand-blue);
+  padding: var(--space-3) var(--space-4);
+  vertical-align: bottom;
+}
+tbody td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--brand-panel-edge);
+  vertical-align: top;
+}
+tbody tr:nth-child(even) { background: var(--brand-panel); }
+tbody tr:hover { background: var(--brand-blue-10); }
+
+/* --- images --- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: var(--space-5) 0;
+}
+
+/* --- footer --- */
+.page-foot {
+  margin-top: var(--space-12);
+  padding-top: var(--space-5);
+  border-top: 4px solid var(--brand-blue);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+.foot-title { color: var(--brand-ink); font-weight: 600; }
+.foot-year { color: var(--brand-muted); }
+
+/* --- selection --- */
+::selection { background: var(--brand-highlight); color: var(--brand-blue); }
+
+/* --- responsive --- */
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .page { padding: 0 16px 32px; }
+  .page-head { margin-bottom: var(--space-7); }
+  .page-head-inner { padding: var(--space-4) 16px; min-height: 48px; }
+  table { font-size: 0.88rem; }
+  thead th, tbody td { padding: var(--space-2) var(--space-3); }
+  .page-foot { flex-direction: column; align-items: flex-start; }
+}
+
+/* --- print --- */
+@media print {
+  body { background: white; color: #000; }
+  .page { max-width: none; padding: 0; }
+  .page-head { background: white; color: var(--brand-blue); margin: 0 0 24px; border-bottom: 2px solid var(--brand-blue); }
+  .page-head-inner { padding: 0 0 12px; min-height: 0; }
+  .page-heading { color: var(--brand-blue); font-size: 1.6rem; }
+  a { color: #000; text-decoration: none; }
+  h2, h3 { break-after: avoid; }
+  pre, blockquote, table { break-inside: avoid; }
+  thead th { background: white !important; color: var(--brand-blue) !important; border-bottom: 2px solid var(--brand-blue); -webkit-print-color-adjust: exact; }
+}
+
+/* --- reduced motion --- */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+.page, .page-head-inner { max-width: 1180px; }
+.work { color: var(--brand-muted); }
+figure { margin: var(--space-5) 0 var(--space-6); }
+figure img, figure video { width: 100%; max-width: none; margin: 0; border: 1px solid var(--brand-rule); }
+.part { font-weight: 400; color: var(--brand-muted); }
+.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.compare h3 { margin: 0 0 var(--space-2); font-size: 1rem; }
+.compare pre { margin: 0; max-width: none; font-size: 0.9rem; }
+.changed { max-width: none; }
+.changed td:first-child { font-weight: 700; color: var(--brand-ink); white-space: nowrap; }
+.changed td p { margin: 0; }
+.changed td:last-child { white-space: nowrap; }
+figcaption { margin-top: var(--space-2); max-width: var(--measure); color: var(--brand-muted); }
+.notes { max-width: 90ch; border-top: 1px solid var(--brand-rule); }
+.notes > div { display: grid; grid-template-columns: 9rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--brand-rule); }
+.notes dt { margin: 0; }
+.notes dd { padding: 0; margin: 0; }
+.notes dd p:last-child { margin: 0; }
+.notes .spotted dt { color: var(--brand-arrow); }
+.diagram { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 900px; height: auto; font-family: var(--font-body); }
+.diagram text { font-size: 16px; fill: var(--brand-ink); }
+.diagram .detail { font-size: 14px; fill: var(--brand-muted); }
+.diagram rect { fill: #fff; stroke: var(--brand-blue-40); stroke-width: 1.5; }
+.diagram .changed rect { stroke: var(--brand-blue); stroke-width: 3; }
+.diagram .new rect { fill: var(--brand-blue); stroke: var(--brand-blue); }
+.diagram .new text, .diagram .new .detail { fill: #fff; }
+.diagram path { fill: none; stroke: var(--brand-blue-60); stroke-width: 2; marker-end: url(#arrow); }
+.diagram marker path { fill: var(--brand-blue-60); stroke: none; marker-end: none; }
+@media (max-width: 900px) { .compare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .notes > div { grid-template-columns: 1fr; gap: var(--space-1); } }
+</style>
+</head>
+<body>
+<header class="page-head"><div class="page-head-inner"><h1 class="page-heading">Machines we can&#x27;t scan, and who listening programs run as</h1></div></header>
+<div class="page">
+<main class="page-body">
+<p class="work">From Patch Agent, an unfinished work in progress, so please don&#x27;t rely on it to check real servers. All 408 of its tests passed when this report was made. The wording was tidied before it was published here.</p>
+<h2>What we agreed</h2><p>Two things.</p>
+<ol>
+<li><strong>Say who each listening program runs as.</strong> An IT manager should see at a glance that root is holding a port. Your
+   example was <code>node index.js</code> on port 3000, running as root.</li>
+<li><strong>Let people add machines the agent can never run on</strong>, such as one on a very old operating system, with a note of
+   why it is still needed. Anyone signed in can add one. For the overview, we agreed to try something and see how it
+   works out.</li>
+</ol>
+<h2>What changed</h2><table class="changed"><thead><tr><th scope="col">Part</th><th scope="col">Change</th><th scope="col">Steps</th></tr></thead><tbody><tr><td>Database</td><td><p>Six column changes, made by <strong>editing two existing migrations</strong>. The kernel, uptime and report date of a machine can
+now be empty.</p></td><td><a href="#step-1">1</a></td></tr><tr><td>Import</td><td><p>Records every user a program runs as, where it used to keep one process and drop the rest. Turns a machine added by
+hand into an ordinary one if the agent reports on it.</p></td><td><a href="#step-2">2</a>, <a href="#step-10">10</a></td></tr><tr><td>Machines list</td><td><p>A form to add a machine that can't be scanned, and a new status for them.</p></td><td><a href="#step-4">4</a>, <a href="#step-5">5</a>, <a href="#step-6">6</a>, <a href="#step-7">7</a></td></tr><tr><td>Machine page</td><td><p>Badges for who each program runs as. A separate, much shorter page and export for machines that can't be scanned.</p></td><td><a href="#step-3">3</a>, <a href="#step-8">8</a>, <a href="#step-9">9</a></td></tr><tr><td>Overview</td><td><p>A new tile, and a line of its own that doesn't affect the banner.</p></td><td><a href="#step-11">11</a>, <a href="#step-12">12</a></td></tr><tr><td>MCP tools</td><td><p>Software searches leave out machines that can't be scanned, and say how many.</p></td><td><a href="#step-13">13</a></td></tr></tbody></table><p>Also: a policy method (step 9), the machine factory, two example machines in <code>TestDataSeeder</code>, the README and
+<code>TECHNICAL_OVERVIEW.md</code>.</p>
+<h2 id="step-1"><span class="step-number">1</span><span class="part">Database:</span> new columns, and three that can now be empty</h2><p>A machine added by hand has no kernel, uptime or report date, so those three columns had to allow nothing. That is
+what most of the other changes follow from: the list, overview, page, export and MCP tools all assumed a report date
+and would have crashed without one.</p><figure><div class="compare"><div><h3>Before</h3><pre tabindex="0"><code>// machines
+$table-&gt;string(&#x27;running_kernel&#x27;);
+$table-&gt;unsignedBigInteger(&#x27;uptime_seconds&#x27;);
+$table-&gt;timestamp(&#x27;collected_at&#x27;);</code></pre></div><div><h3>After</h3><pre tabindex="0"><code>// machines
+$table-&gt;string(&#x27;running_kernel&#x27;)-&gt;nullable();
+$table-&gt;unsignedBigInteger(&#x27;uptime_seconds&#x27;)-&gt;nullable();
+$table-&gt;timestamp(&#x27;collected_at&#x27;)-&gt;nullable();
+$table-&gt;boolean(&#x27;cannot_be_scanned&#x27;)-&gt;default(false);
+$table-&gt;text(&#x27;description&#x27;)-&gt;nullable();
+
+// listeners
+$table-&gt;json(&#x27;runs_as&#x27;)-&gt;nullable();</code></pre></div></div><figcaption>The changed lines in the create_machines_table and create_listeners_table migrations.</figcaption></figure><dl class="notes"><div class="based_on"><dt>Based on</dt><dd><p>Editing the original migrations is what this project has done before. An earlier commit folded a
+separate migration for <code>listeners</code> back into the original. It only works while no database needs to keep its data.</p></dd></div><div class="spotted"><dt>Spotted</dt><dd><p><code>Machine::hasRecentReport()</code> still expects a date. <code>status()</code> checks the new flag first and the overview filters these
+machines out, so nothing calls it for one of them today. New code that does will crash.</p></dd></div></dl>
+<h2 id="step-2"><span class="step-number">2</span><span class="part">Import:</span> every user a program runs as is kept</h2><p>A server such as nginx has one process running as root and workers running as somebody else, all on the same port.
+The import used to keep whichever process came first in the file. It now groups them, and stores all of their user
+numbers with root first. In the test, processes run by 998, 33, 33 and 0 are stored as <code>[0, 33, 998]</code>.</p><figure><div class="compare"><div><h3>Before</h3><pre tabindex="0"><code>$programs = collect($socket[&#x27;processes&#x27;])
+    // ...
+    -&gt;unique($sameProgram);
+
+foreach ($programs as $process) {
+    // one process, and only its details</code></pre></div><div><h3>After</h3><pre tabindex="0"><code>$programs = collect($socket[&#x27;processes&#x27;])
+    // ...
+    -&gt;groupBy($sameProgram);
+
+foreach ($programs as $itsProcesses) {
+    $process = $itsProcesses-&gt;first();
+    // ...
+    &#x27;runs_as&#x27; =&gt; $this-&gt;usersRunning($itsProcesses),</code></pre></div></div><figcaption>ImportInventory::handle(), shortened. &quot;$sameProgram&quot; stands for the comparison of program, service and script, which didn&#x27;t change.</figcaption></figure><dl class="notes"><div class="unexpected"><dt>Unexpected</dt><dd><p>The old code could have dropped the root process, which is the one you wanted people to see.</p></dd></div><div class="unexpected"><dt>Unexpected</dt><dd><p>The first version stored names as well. You then dropped names from the agent, because looking them up could use
+the network, so it was reworked to store numbers only.</p></dd></div><div class="why"><dt>Why this way</dt><dd><p>If systemd holds a port for a program it hasn't started, no user is recorded. The number in the file is
+systemd's own (root), not the program's.</p></dd></div><div class="why"><dt>Why this way</dt><dd><p>Older agents don't send a user, so the list is empty and the page shows no badge.</p></dd></div></dl>
+<h2 id="step-3"><span class="step-number">3</span><span class="part">Machine page:</span> root stands out in the list of listening programs</h2><p>Each program now has a badge saying who it runs as: amber if any of its processes run as root, grey otherwise. The
+export says the same.</p><figure><a href="09-badges.png"><img src="09-badges.png" alt="The agent&#x27;s scan of a throwaway test VM. nginx on 8081 shows root and its worker together."></a><figcaption>The agent&#x27;s scan of a throwaway test VM. nginx on 8081 shows root and its worker together.</figcaption></figure><dl class="notes"><div class="why"><dt>Why this way</dt><dd><p>"Runs as nobody" is now <code>Runs as system user "nobody"</code>. You pointed out that a manager would read the first one
+as "we don't know who runs this".</p></dd></div><div class="my_call"><dt>My call</dt><dd><p>The same program gets two rows if it runs as root in one place and as somebody else in another. Sharing a row
+would have hidden the root one.</p></dd></div><div class="spotted"><dt>Spotted</dt><dd><p>Numbers from 1 to 999 are called "system user". Old Red Hat and CentOS machines gave people numbers from 500,
+so a real person can be labelled as a system user. The sample has one: containerd, user 501. Lowering the limit
+would mislabel real system users such as chronyd (996), so it stayed at 1000.</p></dd></div></dl>
+<h2 id="step-4"><span class="step-number">4</span><span class="part">Machines list:</span> a new button</h2><figure><a href="01-button.png"><img src="01-button.png" alt="The only change to this page&#x27;s layout."></a><figcaption>The only change to this page&#x27;s layout.</figcaption></figure><dl class="notes"><div class="my_call"><dt>My call</dt><dd><p>The wording, "Add a machine we can't scan", was mine. The status itself says "Can't be scanned".</p></dd></div></dl>
+<h2 id="step-5"><span class="step-number">5</span><span class="part">Machines list:</span> adding a machine</h2><p>Four fields, all required. Saving takes you to the new machine's page.</p><figure><video controls preload="metadata" src="02-add.mp4"></video><figcaption>Adding an OS/2 door entry PC, from the button to its page.</figcaption></figure><dl class="notes"><div class="based_on"><dt>Based on</dt><dd><p>The same flyout, at the same width, as "Restrict this machine" on the machine page.</p></dd></div><div class="why"><dt>Why this way</dt><dd><p>One description box covers both why it is still needed and what protects it, so there is less to fill in.</p></dd></div><div class="my_call"><dt>My call</dt><dd><p>"What it is" is saved in the existing <code>os_family</code> column, so the lists show it with no extra code. It means that
+column can now hold anything someone types.</p></dd></div></dl>
+<h2 id="step-6"><span class="step-number">6</span><span class="part">Machines list:</span> when something is missing</h2><p>The name must also be one no other machine has.</p><figure><a href="03-errors.png"><img src="03-errors.png" alt="The form submitted empty."></a><figcaption>The form submitted empty.</figcaption></figure><dl class="notes"><div class="spotted"><dt>Spotted</dt><dd><p>"The what it is field is required" reads badly. The team field was given a proper name for its message
+(<code>UnscannableMachineForm::save()</code>), and this one wasn't. The tests check that the error exists, not its words.</p></dd></div></dl>
+<h2 id="step-7"><span class="step-number">7</span><span class="part">Machines list:</span> how they look</h2><p>They sit just above the up to date machines, and have their own status to filter by.</p><figure><a href="04-list.png"><img src="04-list.png" alt="The list filtered to &quot;Can&#x27;t be scanned&quot;."></a><figcaption>The list filtered to &quot;Can&#x27;t be scanned&quot;.</figcaption></figure><dl class="notes"><div class="why"><dt>Why this way</dt><dd><p>A 0 under "Actively exploited" would look like a clean bill of health, so it says Unknown.</p></dd></div><div class="unexpected"><dt>Unexpected</dt><dd><p>The status was going to be grey. Flux's pie chart has no grey and drew the slice pink without any warning, so
+the status is sky blue everywhere.</p></dd></div></dl>
+<h2 id="step-8"><span class="step-number">8</span><span class="part">Machine page:</span> a page of their own</h2><p>What it is, who to talk to, and what someone wrote about it. None of the normal machine page runs.</p><figure><a href="05-page.png"><img src="05-page.png" alt="One of the two examples now in the test data."></a><figcaption>One of the two examples now in the test data.</figcaption></figure><dl class="notes"><div class="based_on"><dt>Based on</dt><dd><p>Your suggestion of an <code>@if</code> that pulls in something separate for these. The check is in
+<code>MachinePage::render()</code>, which returns a different view. The "who to talk to" card moved into a partial that
+both pages use.</p></dd></div></dl>
+<h2 id="step-9"><span class="step-number">9</span><span class="part">Machine page:</span> editing and removing</h2><figure><video controls preload="metadata" src="06-edit-and-remove.mp4"></video><figcaption>Changing the description, then removing the machine.</figcaption></figure><dl class="notes"><div class="why"><dt>Why this way</dt><dd><p>Only machines added by hand have these buttons. The policy (<code>changeByHand</code>) refuses for any machine the agent
+reports on, even if someone calls the action directly.</p></dd></div><div class="my_call"><dt>My call</dt><dd><p>The confirmation is a small box in the middle of the page. The other modals on machine pages are flyouts. I
+didn't record a reason.</p></dd></div><div class="spotted"><dt>Spotted</dt><dd><p>Nothing records who added, changed or removed one, and anyone signed in can remove one. The activity log exists,
+but nothing in the app writes to it yet.</p></dd></div></dl>
+<h2 id="step-10"><span class="step-number">10</span><span class="part">Import:</span> if the agent reports on one after all</h2><p>If a report arrives for a machine someone added by hand, the import clears the flag. The same record becomes an
+ordinary machine and keeps its team.</p><figure><div class="compare"><div><h3>Before</h3><pre tabindex="0"><code>Machine::updateOrCreate([&#x27;name&#x27; =&gt; $name], [
+    // everything from the report</code></pre></div><div><h3>After</h3><pre tabindex="0"><code>Machine::updateOrCreate([&#x27;name&#x27; =&gt; $name], [
+    // everything from the report
+    &#x27;cannot_be_scanned&#x27; =&gt; false,</code></pre></div></div><figcaption>ImportInventory::handle(), shortened.</figcaption></figure><dl class="notes"><div class="spotted"><dt>Spotted</dt><dd><p>It only works if the names match exactly. If someone adds <code>old-catalogue</code> by hand and the agent reports as
+<code>old-catalogue.example.ac.uk</code>, you get two machines. Nothing warns about it, and no test covers it.</p></dd></div><div class="spotted"><dt>Spotted</dt><dd><p>The description stays in the database afterwards, but nothing shows it.</p></dd></div></dl>
+<h2 id="step-11"><span class="step-number">11</span><span class="part">Overview:</span> a line of its own</h2><p>A line of its own under the banner, and a tile. They are left out of "Fix these first".</p><figure><a href="07-overview.png"><img src="07-overview.png" alt="The status tiles are now four to a row. There are seven, and five to a row wrapped badly."></a><figcaption>The status tiles are now four to a row. There are seven, and five to a row wrapped badly.</figcaption></figure>
+<h2 id="step-12"><span class="step-number">12</span><span class="part">Overview:</span> the banner can still go green</h2><figure><a href="08-banner-still-green.png"><img src="08-banner-still-green.png" alt="The Library Systems page. It has one machine that can&#x27;t be scanned, and everything else is up to date."></a><figcaption>The Library Systems page. It has one machine that can&#x27;t be scanned, and everything else is up to date.</figcaption></figure><dl class="notes"><div class="unexpected"><dt>Unexpected</dt><dd><p>At first these machines counted towards the banner. They never go away, so it could never have gone green
+again. The demo data hid that, because its exploited machines keep the main overview red. You agreed to
+move them to their own line.</p></dd></div></dl>
+<h2 id="step-13"><span class="step-number">13</span><span class="part">MCP tools:</span> what an AI assistant is told</h2><p>The MCP tools list these machines with no counts, and describe one by giving its description. If someone asks which
+machines <em>lack</em> some software, these are left out and the answer says how many were.</p><dl class="notes"><div class="why"><dt>Why this way</dt><dd><p>"Which machines don't have nginx?" would otherwise have listed these as if we had checked them.</p></dd></div></dl>
+<h2>How it fits together</h2><p>This is the "can't be scanned" half. Everything depends on one flag on the machine. If the agent ever does report on a
+machine with the same name, the import clears the flag and it becomes an ordinary machine.</p><div class="diagram"><svg viewBox="0 0 1120 590" role="img" aria-label="The new form saves a machine with a cannot_be_scanned flag. Machine's status reads that flag, and the list, overview, machine page, export and MCP tools each handle it. An import clears it.">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>
+
+  <g class="new"><rect x="10" y="10" width="110" height="34" rx="4"/><text x="65" y="32" text-anchor="middle">New</text></g>
+  <g class="changed"><rect x="135" y="10" width="110" height="34" rx="4"/><text x="190" y="32" text-anchor="middle">Changed</text></g>
+
+  <g class="new"><rect x="10" y="150" width="270" height="76" rx="4"/><text x="28" y="182">UnscannableMachineForm</text><text class="detail" x="28" y="206">add, edit and remove by hand</text></g>
+  <g class="changed"><rect x="10" y="400" width="270" height="76" rx="4"/><text x="28" y="432">ImportInventory</text><text class="detail" x="28" y="456">the agent reports after all</text></g>
+
+  <g class="changed"><rect x="430" y="256" width="250" height="100" rx="4"/><text x="448" y="288">Machine</text><text class="detail" x="448" y="312">cannot_be_scanned, description</text><text class="detail" x="448" y="336">status() checks the flag first</text></g>
+
+  <path d="M280 188 H355 V288 H426"/><text class="detail" x="292" y="176">sets the flag</text>
+  <path d="M280 438 H355 V326 H426"/><text class="detail" x="292" y="462">clears the flag</text>
+
+  <g class="changed"><rect x="830" y="60" width="280" height="76" rx="4"/><text x="848" y="92">MachineList</text><text class="detail" x="848" y="116">counts are Unknown, not 0</text></g>
+  <g class="changed"><rect x="830" y="162" width="280" height="76" rx="4"/><text x="848" y="194">Overview</text><text class="detail" x="848" y="218">a line of its own, outside the verdict</text></g>
+  <g class="new"><rect x="830" y="264" width="280" height="76" rx="4"/><text x="848" y="296">unscannable-machine-page</text><text class="detail" x="848" y="320">MachinePage shows this view instead</text></g>
+  <g class="new"><rect x="830" y="366" width="280" height="76" rx="4"/><text x="848" y="398">exports/unscannable-machine</text><text class="detail" x="848" y="422">MachineExport uses this instead</text></g>
+  <g class="changed"><rect x="830" y="468" width="280" height="76" rx="4"/><text x="848" y="500">FindMachines, CountMachines</text><text class="detail" x="848" y="524">left out of software searches</text></g>
+
+  <path d="M680 306 H755 V98 H826"/><path d="M680 306 H755 V200 H826"/><path d="M680 306 H826"/><path d="M680 306 H755 V404 H826"/><path d="M680 306 H755 V506 H826"/>
+</svg>
+</div>
+<h2>What the tests cover</h2><ul>
+<li><code>UnscannableMachinesTest</code> is new, with 13 tests: adding, editing, removing, missing fields, a name already in use,
+  refusing to change a scanned machine, the list, the overview and its green banner, the page, the export, the MCP
+  answers, and turning into an ordinary machine when the agent reports.</li>
+<li>The badge wording has a test for each boundary number, inside and outside a container.</li>
+<li>The import has a test for a program with several users, with root last in the file and first in the result.</li>
+</ul>
+<h2>What has not been checked</h2><ul>
+<li>Phone widths and dark mode weren't looked at for this report.</li>
+<li>The import, the export and the MCP answers were checked by tests only. The badges are from a
+  real scan of a test VM.</li>
+</ul>
+</main>
+</div>
+</body>
+</html>

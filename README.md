@@ -7,9 +7,11 @@ Ask your coding agent to *use* your web app the way a person would, then hand yo
 > *"Make a user guide for adding a new user to a team."*
 >
 > *"Honestly, how hard is it to move a job from one team to another? Try it and tell me where it hurts."*
+>
+> *"All done? Show me what you did."*
 
 ux-agent is a set of Claude Code skills and a sub-agent built on
-[playwright-cli](https://github.com/microsoft/playwright-cli). Three modes,
+[playwright-cli](https://github.com/microsoft/playwright-cli). Four modes,
 one theme: the agent drives the real app in a real browser, and what you get
 back is something a human can actually use. A video, a documented
 walkthrough, or a first-person usability report.
@@ -52,6 +54,19 @@ The judgement stays with you. The probe reports experience; whether a rough
 edge is a bug or a deliberate trade-off is a decision for the developer with
 the code and the context in front of them.
 
+**`all-done`**: when your agent has just finished a feature, it walks you
+through it the way a new colleague would. You get an HTML report in the app's
+`.all-done/` folder (which ignores itself in git): what you agreed, a table of
+every part that changed, then a step for each. Back-end steps show the code
+before and after; screens get clips and ringed screenshots. Beside each one is
+why it was done that way, what was unexpected and what the agent decided
+without asking. It ends with a small diagram if the wiring changed, and what
+the tests do and don't cover. The history comes from the session log, not from
+the agent's memory, so it works for earlier sessions too, while their logs
+last. It films your running app, whatever that is written in, and asks before
+it saves anything there. For PHP Laravel apps it can use a throwaway SQLite
+copy instead.
+
 ## Show me
 
 The `examples/` directory holds real output from the first runs of each
@@ -62,6 +77,12 @@ skill, against a Laravel/Livewire app:
 - [`examples/user-guides/silencing-a-job/`](examples/user-guides/silencing-a-job/) —
   the first guide ever produced; three steps, one of which found a real
   data-loss bug while being filmed.
+- [`examples/all-done/unscannable-machines/`](examples/all-done/unscannable-machines/):
+  a finished feature with database, import, screen and MCP changes, written up
+  from its session log two days later. Open `index.html`. Along the way it
+  found an error message that read badly, which every test had passed. The app
+  is an unfinished work in progress, so take it as an example of the report
+  and not of a scanner to rely on.
 - [`examples/ux-journeys/team-cronjob/`](examples/ux-journeys/team-cronjob/) —
   a journey report (`report.html`) where the cold probe hit a genuinely
   confusing dead end, worked out the unwritten rule gating it, and reported
@@ -76,8 +97,9 @@ skill, against a Laravel/Livewire app:
 
 You'll need [Claude Code](https://claude.com/claude-code),
 `@playwright/cli` (`npm install -g @playwright/cli`), `ffmpeg`, and
-[uv](https://docs.astral.sh/uv/) (the user-guide render CLI is a
-single-file uv-run Python script).
+[uv](https://docs.astral.sh/uv/) (the user-guide and all-done page builders
+are single-file uv-run Python scripts). `all-done` also uses `jq`, and needs PHP
+with SQLite on your machine if you want the throwaway copy of a Laravel app.
 
 ```bash
 git clone git@github.com:ohnotnow/ux-agent.git
@@ -100,7 +122,7 @@ your own before adopting. Each one keeps its conventions in a clearly
 marked section. That includes the look of the rendered user guides: the
 house stylesheet sits in one marked block at the top of
 `claude/skills/user-guide-video/render.py`, ready to be swapped for your
-own brand.
+own brand. `all-done` reports use the same one.
 
 ## Not using Claude Code?
 

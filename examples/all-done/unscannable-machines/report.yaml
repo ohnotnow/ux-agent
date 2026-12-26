@@ -1,0 +1,248 @@
+title: Machines we can't scan, and who listening programs run as
+work: From Patch Agent, an unfinished work in progress, so please don't rely on it to check real servers. All 408 of its tests passed when this report was made. The wording was tidied before it was published here.
+
+agreed: |
+  Two things.
+
+  1. **Say who each listening program runs as.** An IT manager should see at a glance that root is holding a port. Your
+     example was `node index.js` on port 3000, running as root.
+  2. **Let people add machines the agent can never run on**, such as one on a very old operating system, with a note of
+     why it is still needed. Anyone signed in can add one. For the overview, we agreed to try something and see how it
+     works out.
+
+changed:
+  - part: Database
+    what: |
+      Six column changes, made by **editing two existing migrations**. The kernel, uptime and report date of a machine can
+      now be empty.
+  - part: Import
+    what: |
+      Records every user a program runs as, where it used to keep one process and drop the rest. Turns a machine added by
+      hand into an ordinary one if the agent reports on it.
+  - part: Machines list
+    what: A form to add a machine that can't be scanned, and a new status for them.
+  - part: Machine page
+    what: Badges for who each program runs as. A separate, much shorter page and export for machines that can't be scanned.
+  - part: Overview
+    what: A new tile, and a line of its own that doesn't affect the banner.
+  - part: MCP tools
+    what: Software searches leave out machines that can't be scanned, and say how many.
+also_changed: |
+  Also: a policy method (step 9), the machine factory, two example machines in `TestDataSeeder`, the README and
+  `TECHNICAL_OVERVIEW.md`.
+
+walkthrough:
+  - part: Database
+    heading: new columns, and three that can now be empty
+    body: |
+      A machine added by hand has no kernel, uptime or report date, so those three columns had to allow nothing. That is
+      what most of the other changes follow from: the list, overview, page, export and MCP tools all assumed a report date
+      and would have crashed without one.
+    compare:
+      before: |
+        // machines
+        $table->string('running_kernel');
+        $table->unsignedBigInteger('uptime_seconds');
+        $table->timestamp('collected_at');
+      after: |
+        // machines
+        $table->string('running_kernel')->nullable();
+        $table->unsignedBigInteger('uptime_seconds')->nullable();
+        $table->timestamp('collected_at')->nullable();
+        $table->boolean('cannot_be_scanned')->default(false);
+        $table->text('description')->nullable();
+
+        // listeners
+        $table->json('runs_as')->nullable();
+    caption: The changed lines in the create_machines_table and create_listeners_table migrations.
+    notes:
+      - based_on: |
+          Editing the original migrations is what this project has done before. An earlier commit folded a
+          separate migration for `listeners` back into the original. It only works while no database needs to keep its data.
+      - spotted: |
+          `Machine::hasRecentReport()` still expects a date. `status()` checks the new flag first and the overview filters these
+          machines out, so nothing calls it for one of them today. New code that does will crash.
+
+  - part: Import
+    heading: every user a program runs as is kept
+    body: |
+      A server such as nginx has one process running as root and workers running as somebody else, all on the same port.
+      The import used to keep whichever process came first in the file. It now groups them, and stores all of their user
+      numbers with root first. In the test, processes run by 998, 33, 33 and 0 are stored as `[0, 33, 998]`.
+    compare:
+      before: |
+        $programs = collect($socket['processes'])
+            // ...
+            ->unique($sameProgram);
+
+        foreach ($programs as $process) {
+            // one process, and only its details
+      after: |
+        $programs = collect($socket['processes'])
+            // ...
+            ->groupBy($sameProgram);
+
+        foreach ($programs as $itsProcesses) {
+            $process = $itsProcesses->first();
+            // ...
+            'runs_as' => $this->usersRunning($itsProcesses),
+    caption: ImportInventory::handle(), shortened. "$sameProgram" stands for the comparison of program, service and script, which didn't change.
+    notes:
+      - unexpected: |
+          The old code could have dropped the root process, which is the one you wanted people to see.
+      - unexpected: |
+          The first version stored names as well. You then dropped names from the agent, because looking them up could use
+          the network, so it was reworked to store numbers only.
+      - why: |
+          If systemd holds a port for a program it hasn't started, no user is recorded. The number in the file is
+          systemd's own (root), not the program's.
+      - why: Older agents don't send a user, so the list is empty and the page shows no badge.
+
+  - part: Machine page
+    heading: root stands out in the list of listening programs
+    body: |
+      Each program now has a badge saying who it runs as: amber if any of its processes run as root, grey otherwise. The
+      export says the same.
+    image: 09-badges.png
+    caption: The agent's scan of a throwaway test VM. nginx on 8081 shows root and its worker together.
+    notes:
+      - why: |
+          "Runs as nobody" is now `Runs as system user "nobody"`. You pointed out that a manager would read the first one
+          as "we don't know who runs this".
+      - my_call: |
+          The same program gets two rows if it runs as root in one place and as somebody else in another. Sharing a row
+          would have hidden the root one.
+      - spotted: |
+          Numbers from 1 to 999 are called "system user". Old Red Hat and CentOS machines gave people numbers from 500,
+          so a real person can be labelled as a system user. The sample has one: containerd, user 501. Lowering the limit
+          would mislabel real system users such as chronyd (996), so it stayed at 1000.
+
+  - part: Machines list
+    heading: a new button
+    image: 01-button.png
+    caption: The only change to this page's layout.
+    notes:
+      - my_call: The wording, "Add a machine we can't scan", was mine. The status itself says "Can't be scanned".
+
+  - part: Machines list
+    heading: adding a machine
+    body: Four fields, all required. Saving takes you to the new machine's page.
+    video: 02-add.mp4
+    caption: Adding an OS/2 door entry PC, from the button to its page.
+    notes:
+      - based_on: |
+          The same flyout, at the same width, as "Restrict this machine" on the machine page.
+      - why: |
+          One description box covers both why it is still needed and what protects it, so there is less to fill in.
+      - my_call: |
+          "What it is" is saved in the existing `os_family` column, so the lists show it with no extra code. It means that
+          column can now hold anything someone types.
+
+  - part: Machines list
+    heading: when something is missing
+    body: The name must also be one no other machine has.
+    image: 03-errors.png
+    caption: The form submitted empty.
+    notes:
+      - spotted: |
+          "The what it is field is required" reads badly. The team field was given a proper name for its message
+          (`UnscannableMachineForm::save()`), and this one wasn't. The tests check that the error exists, not its words.
+
+  - part: Machines list
+    heading: how they look
+    body: They sit just above the up to date machines, and have their own status to filter by.
+    image: 04-list.png
+    caption: The list filtered to "Can't be scanned".
+    notes:
+      - why: A 0 under "Actively exploited" would look like a clean bill of health, so it says Unknown.
+      - unexpected: |
+          The status was going to be grey. Flux's pie chart has no grey and drew the slice pink without any warning, so
+          the status is sky blue everywhere.
+
+  - part: Machine page
+    heading: a page of their own
+    body: What it is, who to talk to, and what someone wrote about it. None of the normal machine page runs.
+    image: 05-page.png
+    caption: One of the two examples now in the test data.
+    notes:
+      - based_on: |
+          Your suggestion of an `@if` that pulls in something separate for these. The check is in
+          `MachinePage::render()`, which returns a different view. The "who to talk to" card moved into a partial that
+          both pages use.
+
+  - part: Machine page
+    heading: editing and removing
+    video: 06-edit-and-remove.mp4
+    caption: Changing the description, then removing the machine.
+    notes:
+      - why: |
+          Only machines added by hand have these buttons. The policy (`changeByHand`) refuses for any machine the agent
+          reports on, even if someone calls the action directly.
+      - my_call: |
+          The confirmation is a small box in the middle of the page. The other modals on machine pages are flyouts. I
+          didn't record a reason.
+      - spotted: |
+          Nothing records who added, changed or removed one, and anyone signed in can remove one. The activity log exists,
+          but nothing in the app writes to it yet.
+
+  - part: Import
+    heading: if the agent reports on one after all
+    body: |
+      If a report arrives for a machine someone added by hand, the import clears the flag. The same record becomes an
+      ordinary machine and keeps its team.
+    compare:
+      before: |
+        Machine::updateOrCreate(['name' => $name], [
+            // everything from the report
+      after: |
+        Machine::updateOrCreate(['name' => $name], [
+            // everything from the report
+            'cannot_be_scanned' => false,
+    caption: ImportInventory::handle(), shortened.
+    notes:
+      - spotted: |
+          It only works if the names match exactly. If someone adds `old-catalogue` by hand and the agent reports as
+          `old-catalogue.example.ac.uk`, you get two machines. Nothing warns about it, and no test covers it.
+      - spotted: The description stays in the database afterwards, but nothing shows it.
+
+  - part: Overview
+    heading: a line of its own
+    body: A line of its own under the banner, and a tile. They are left out of "Fix these first".
+    image: 07-overview.png
+    caption: The status tiles are now four to a row. There are seven, and five to a row wrapped badly.
+
+  - part: Overview
+    heading: the banner can still go green
+    image: 08-banner-still-green.png
+    caption: The Library Systems page. It has one machine that can't be scanned, and everything else is up to date.
+    notes:
+      - unexpected: |
+          At first these machines counted towards the banner. They never go away, so it could never have gone green
+          again. The demo data hid that, because its exploited machines keep the main overview red. You agreed to
+          move them to their own line.
+
+  - part: MCP tools
+    heading: what an AI assistant is told
+    body: |
+      The MCP tools list these machines with no counts, and describe one by giving its description. If someone asks which
+      machines *lack* some software, these are left out and the answer says how many were.
+    notes:
+      - why: |
+          "Which machines don't have nginx?" would otherwise have listed these as if we had checked them.
+
+diagram: diagram.svg
+diagram_text: |
+  This is the "can't be scanned" half. Everything depends on one flag on the machine. If the agent ever does report on a
+  machine with the same name, the import clears the flag and it becomes an ordinary machine.
+
+tests: |
+  - `UnscannableMachinesTest` is new, with 13 tests: adding, editing, removing, missing fields, a name already in use,
+    refusing to change a scanned machine, the list, the overview and its green banner, the page, the export, the MCP
+    answers, and turning into an ordinary machine when the agent reports.
+  - The badge wording has a test for each boundary number, inside and outside a container.
+  - The import has a test for a program with several users, with root last in the file and first in the result.
+
+not_checked: |
+  - Phone widths and dark mode weren't looked at for this report.
+  - The import, the export and the MCP answers were checked by tests only. The badges are from a
+    real scan of a test VM.
