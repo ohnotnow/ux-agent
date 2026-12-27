@@ -73,8 +73,10 @@ the guard project-local first, then `~/.claude/agents/`, failing open.
 
 - Commits via `agent-commit` ONLY (raw add/commit are blocked): explicit
   relative file paths (it refuses dirs — and collapsed `?? dir/` entries
-  from plain `git status --porcelain`; use `-uall`), two-step preview then
-  `--yes TOKEN`, Conventional Commits, **zero AI attribution, ever**.
+  from plain `git status --porcelain`; use `-uall`), Conventional Commits,
+  **zero AI attribution, ever**. It may commit on the first run, so be sure of
+  the files and message before you run it. If it prints a token instead, re-run
+  the same command with `--yes TOKEN`.
 - Before any public flip or new shipped content: leak scan over the
   **tracked file list** (`git ls-files`), not a directory grep — tracked
   session artefacts once hid from a scan that excluded "ignored" dirs.
