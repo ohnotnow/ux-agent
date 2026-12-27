@@ -20,10 +20,13 @@ are initialised here.
   `.claude/agents/*` ARE symlinks into `claude/agents/`.)
 - The dir is named `playwright-test-video` locally but the project/repo is
   **ux-agent** (github.com/ohnotnow/ux-agent, public as of mid-July 2026).
+- **Ask before changing anything under `examples/`.** These files are public and
+  were checked by hand before publishing. The rebuild steps below say how to do
+  it, not that you may. Show the exact change and wait for a yes.
 - The two `examples/user-guides/*/preview.html` files must stay genuine
   output of `claude/skills/user-guide-video/render.py` — the README's
-  Status section promises it. After ANY change to render.py, re-render
-  both (`uv run claude/skills/user-guide-video/render.py --input
+  Status section promises it. After ANY change to render.py, ask, then
+  re-render both (`uv run claude/skills/user-guide-video/render.py --input
   examples/user-guides/<slug>/doc.yaml` for each slug) and ship them in
   the same commit. render.py lives in a skill dir, so the `.claude/skills`
   re-copy rule above applies to it too.
@@ -31,7 +34,7 @@ are initialised here.
   `user-guide-video/render.py`, so the look lives in one place. Renaming
   either breaks it, and the two skills have to be installed side by side.
 - `examples/all-done/unscannable-machines/index.html` is genuine `report.py`
-  output. After a change to `report.py` or `render.py`'s styles, rebuild it:
+  output. After a change to `report.py` or `render.py`'s styles, ask, then rebuild it:
   `uv run claude/skills/all-done/report.py
   examples/all-done/unscannable-machines/report.yaml`. Its `report.yaml` was
   reworded for the public, so don't copy the original back over it.
