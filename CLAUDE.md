@@ -16,7 +16,7 @@ are initialised here.
   running Claude Code in this repo. Edit `claude/skills/...` first, then
   sync with `./install.sh .` (it re-copies the skills and safely skips
   the symlinked agents). (History: directory symlinks
-  broke both git pathspecs and agent-commit; file symlinks were fine, so
+  broke git pathspecs; file symlinks were fine, so
   `.claude/agents/*` ARE symlinks into `claude/agents/`.)
 - The dir is named `playwright-test-video` locally but the project/repo is
   **ux-agent** (github.com/ohnotnow/ux-agent, public as of mid-July 2026).
@@ -71,12 +71,7 @@ the guard project-local first, then `~/.claude/agents/`, failing open.
 
 ## Git and hygiene
 
-- Commits via `agent-commit` ONLY (raw add/commit are blocked): explicit
-  relative file paths (it refuses dirs — and collapsed `?? dir/` entries
-  from plain `git status --porcelain`; use `-uall`), Conventional Commits,
-  **zero AI attribution, ever**. It may commit on the first run, so be sure of
-  the files and message before you run it. If it prints a token instead, re-run
-  the same command with `--yes TOKEN`.
+- Conventional Commits, **zero AI attribution, ever**.
 - Before any public flip or new shipped content: leak scan over the
   **tracked file list** (`git ls-files`), not a directory grep — tracked
   session artefacts once hid from a scan that excluded "ignored" dirs.
