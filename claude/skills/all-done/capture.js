@@ -6,6 +6,8 @@ async page => {
   const OUT = '../<report>'; // relative to .all-done/.scratch-app, where the browser is opened
   const SIZE = { width: 1280, height: 800 };
   const pause = ms => page.waitForTimeout(ms);
+  page.setDefaultTimeout(8000); // a step that can't find something says so quickly; loading a page still gets longer
+  page.setDefaultNavigationTimeout(30000);
 
   // Laravel's debug bar covers the bottom of the page in the developer's running app.
   await page.addInitScript(() => addEventListener('DOMContentLoaded', () => {

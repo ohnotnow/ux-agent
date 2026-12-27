@@ -42,9 +42,17 @@ the project's own `.gitignore` alone.
 
 ## 1. Read what happened
 
-Work from the session log and the diff, not from memory. Your context may have
-been summarised, and a tidy reason made up afterwards is worse than none. The
-log on disk is complete:
+Work from the record, not from memory. A tidy reason made up afterwards is worse
+than none.
+
+**Always read the whole diff**, including files you don't remember changing. The
+list of changed files isn't enough. The diff is where you find what nobody
+mentioned, such as a default you set, or what happens in a case that never came
+up in the conversation.
+
+**Read the whole session log if your context has been summarised, or if another
+session did the work.** If you still have the full conversation, you don't need
+it. The log on disk is complete:
 
 ```bash
 ls -t ~/.claude/projects/"$(pwd | sed 's/[^A-Za-z0-9]/-/g')"/*.jsonl | head -5
@@ -68,11 +76,9 @@ Look for:
 - errors, failed tests and dead ends that changed the approach
 - what you copied from elsewhere in the app, or that you found nothing to copy
 
-Your private reasoning is mostly not in the log. **If the log doesn't give the
-reason for a choice, write "I didn't record a reason".** That tells the reader
-to ask.
-
-Then read the whole diff, including files you don't remember changing.
+Your private reasoning is mostly not in the log. **If neither the log nor the
+conversation gives the reason for a choice, write "I didn't record a reason".**
+That tells the reader to ask.
 
 ### If it was an earlier session
 
@@ -136,7 +142,9 @@ already up, with the data they have been working with. Find out for yourself:
 
 Filming a form that saves will write to their database, and it may hold data
 they set up by hand. Some projects tell you never to write to it. So ask one
-question before you film, unless they have already answered it in this session:
+question before you film, unless they have already answered it in this session.
+If they are away, or have said they are going, don't wait: use the temporary
+copy below if the app can run on one, as it leaves their database alone.
 
 | What you found | Ask |
 | --- | --- |
@@ -154,16 +162,20 @@ question before you film, unless they have already answered it in this session:
 
 ### A temporary copy, for PHP Laravel apps
 
-If they would rather you left their database alone, or it is out of date and
-they don't want to rebuild it, this skill's folder has a runner. It serves the
-app from a throwaway SQLite database. It needs PHP on the machine, and
-migrations that run on SQLite (they do if the tests use it):
+If they would rather you left their database alone, it is out of date and they
+don't want to rebuild it, or they aren't there to ask, this skill's folder has a
+runner. It serves the app from a throwaway SQLite database. It needs PHP on the
+machine, and migrations that run on SQLite (they do if the tests use it):
 
 ```bash
 php <skill>/scratch-app.php <app> setup              # migrate, then TestDataSeeder; can take a minute or two
 php -S 127.0.0.1:8979 -t <app>/public <skill>/scratch-app.php     # in the background
 php <skill>/scratch-app.php <app> artisan <command>  # if the feature needs more data
+cp <app>/.all-done/.scratch-app/database.sqlite <app>/.all-done/.scratch-app/start.sqlite   # once the data is ready
 ```
+
+Filming changes the data, so copy `start.sqlite` back over `database.sqlite`
+before each retake. It is much quicker than running `setup` again.
 
 Everything it writes goes in `.all-done/.scratch-app/`. It replaces every
 database, cache, queue, mail and disk setting in memory. It does **not** stop
@@ -201,10 +213,12 @@ Include:
   **screenshot** everywhere else
 - one ring per picture, on the thing the reader should look at
 
-Convert each clip, then `trash` the webm:
+Convert each clip, then `trash` the webm. `-ss 0.6` cuts the start, which can
+still show the ring from the screenshot before it. Nothing happens in a clip's
+first 0.9 seconds, so nothing is lost:
 
 ```bash
-ffmpeg -i 02-add.webm -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart 02-add.mp4
+ffmpeg -ss 0.6 -i 02-add.webm -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart 02-add.mp4
 ```
 
 **Look at every picture**, and at frames from every clip
@@ -212,9 +226,11 @@ ffmpeg -i 02-add.webm -c:v libx264 -pix_fmt yuv420p -crf 23 -movflags +faststart
 Is the label covering something? Did the save really happen?
 
 This is often the first time anyone has clicked through the feature, so look at
-it as a user would and read the words on the screen. If you find a mistake of
-yours, fix it, run the tests and film it again. If fixing it needs a decision,
-or the work is already committed, leave it and use a `spotted` note.
+it as a user would and read the words on the screen, error messages above all:
+"The address not-an-address field must be a valid email address" passes every
+test. If you find a mistake of yours, fix it, run the tests and film it again. If
+fixing it needs a decision, or the work is already committed, leave it and use a
+`spotted` note.
 
 ## 4. Write the report
 
@@ -260,6 +276,8 @@ tests: |
   What is covered, naming the test files.
 not_checked: |
   What no test or picture shows.
+written_from: |
+  What you read: the whole diff or part of it, and the session log or the conversation itself.
 ```
 
 Then `uv run <skill>/report.py <report>/report.yaml`.
@@ -275,6 +293,10 @@ Then `uv run <skill>/report.py <report>/report.yaml`.
   fit side by side; longer ones scroll.
 - For a back-end step, say what now happens that didn't before, what depends on
   it, and what would break it.
+- A heading says what the change means for people, not how it is built: "no two
+  people can share a username", not "usernames are unique, and can be empty".
+- `written_from` tells the reader how far to trust the reasons. If you skipped
+  something, say so there.
 - Plain words and short sentences. No praise for the work.
 - No secrets, real people's names or real hostnames, in the words or the
   pictures. They may send this to somebody.

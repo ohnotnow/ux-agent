@@ -60,10 +60,10 @@ through it the way a new colleague would. You get an HTML report in the app's
 every part that changed, then a step for each. Back-end steps show the code
 before and after; screens get clips and ringed screenshots. Beside each one is
 why it was done that way, what was unexpected and what the agent decided
-without asking. It ends with a small diagram if the wiring changed, and what
-the tests do and don't cover. The history comes from the session log, not from
-the agent's memory, so it works for earlier sessions too, while their logs
-last. It films your running app, whatever that is written in, and asks before
+without asking. It ends with a small diagram if the wiring changed, what the
+tests do and don't cover, and what the report was written from. That is always
+the diff, plus the conversation, or the session log if the conversation has been
+summarised. So it works for earlier sessions too, while their logs last. It films your running app, whatever that is written in, and asks before
 it saves anything there. For PHP Laravel apps it can use a throwaway SQLite
 copy instead.
 

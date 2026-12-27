@@ -246,3 +246,6 @@ not_checked: |
   - Phone widths and dark mode weren't looked at for this report.
   - The import, the export and the MCP answers were checked by tests only. The badges are from a
     real scan of a test VM.
+
+written_from: |
+  The log of the session that did the work, and the changes in its commit, read two days later.

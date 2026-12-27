@@ -152,7 +152,7 @@ def what_changed(report: dict) -> str:
 
 
 def build(report: dict, folder: Path) -> str:
-    missing = [key for key in ("title", "work", "agreed", "changed", "walkthrough", "tests", "not_checked") if not report.get(key)]
+    missing = [key for key in ("title", "work", "agreed", "changed", "walkthrough", "tests", "not_checked", "written_from") if not report.get(key)]
     if missing:
         sys.exit(f"report: report.yaml has no {', '.join(missing)}")
 
@@ -171,6 +171,7 @@ def build(report: dict, folder: Path) -> str:
         sections.append(f'<h2>How it fits together</h2>{md(report.get("diagram_text", ""))}<div class="diagram">{svg}</div>')
     sections.append(f'<h2>What the tests cover</h2>{md(report["tests"])}')
     sections.append(f'<h2>What has not been checked</h2>{md(report["not_checked"])}')
+    sections.append(f'<h2>What this was written from</h2>{md(report["written_from"])}')
 
     return PAGE.substitute(
         title=escape(report["title"]), work=escape(report["work"]), css=STYLESHEET + EXTRA_STYLES, sections="\n".join(sections)
