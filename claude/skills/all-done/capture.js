@@ -10,13 +10,15 @@ async page => {
   page.setDefaultNavigationTimeout(30000);
 
   // Laravel's debug bar covers the bottom of the page in the developer's running app.
-  await page.addInitScript(() => addEventListener('DOMContentLoaded', () => {
-    const style = document.createElement('style');
-    style.textContent = '.phpdebugbar { display: none !important; }';
-    document.head.append(style);
-  }));
+  // Not a <style> element, as an app's content security policy can block those.
+  await page.addInitScript(() => {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync('.phpdebugbar { display: none !important; }');
+    document.adoptedStyleSheets.push(sheet);
+  });
 
   // A red ring and label round one element, the label 'above' or 'below' it, or 'inside' at its right-hand end.
+  // In a tightly packed list a label covers the next row: pass '' for a ring alone, and let the caption say it.
   // Popovers, so that they show above an open modal.
   const ring = async (target, label, place = 'above') => {
     await target.evaluate(node => node.scrollIntoView({ block: 'center' }));

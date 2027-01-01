@@ -127,6 +127,12 @@ if it is misunderstood, not by how many lines changed or how well it films. If
 a back-end change is only mentioned in a note under a screenshot, it needs its
 own step.
 
+**Start `report.yaml` now**, before filming: `agreed`, `changed`, and the notes for
+each part while the reasons are fresh. Looking at pictures uses up a lot of your
+context. If it is summarised before you write, the reasons are the first thing
+lost. Add the headings, pictures and captions once you have filmed. Step 4 has
+the format.
+
 If nothing on screen changed, skip steps 2 and 3.
 
 ## 2. Get the app in front of you
@@ -160,12 +166,28 @@ copy below if the app can run on one, as it leaves their database alone.
 - Use the project's own commands to start, build, seed and test. Don't assume
   Laravel, PHP or SQLite.
 
-### A temporary copy, for PHP Laravel apps
+### A temporary copy
 
-If they would rather you left their database alone, it is out of date and they
-don't want to rebuild it, or they aren't there to ask, this skill's folder has a
-runner. It serves the app from a throwaway SQLite database. It needs PHP on the
-machine, and migrations that run on SQLite (they do if the tests use it):
+Use one if they would rather you left their database alone, it is out of date
+and they don't want to rebuild it, or they aren't there to ask.
+
+**If the app can be told which database and port to use**, by an option, a
+setting or an environment variable, run a second copy of it that way. A Go
+program with `--db` and `--port` needs nothing more:
+
+- Build it from the finished code, and keep the build and its database in
+  `.all-done/.scratch-app/`. Use a free port, such as 8979.
+- Look for anything else it would share with their copy, such as a cache, a
+  queue, uploaded files or a config file, and point those elsewhere too.
+- Turn off anything that calls an outside service.
+- Fill it with made-up data, through the app's own seeder, importer or API where
+  you can. Add records in the order they would really have happened.
+- Filming changes the data, so stop it and keep a copy of the database before
+  the first take.
+
+**For a PHP Laravel app**, this skill's folder has a runner. It serves the app
+from a throwaway SQLite database. It needs PHP on the machine, and migrations
+that run on SQLite (they do if the tests use it):
 
 ```bash
 php <skill>/scratch-app.php <app> setup              # migrate, then TestDataSeeder; can take a minute or two
@@ -182,10 +204,10 @@ database, cache, queue, mail and disk setting in memory. It does **not** stop
 the app calling outside services over HTTP. If the built assets are older than
 the last change to the views, build them first.
 
-It can't run anything else, including Laravel for Rust. There, if the project
-has no throwaway database of its own, the choice is their running app or
-nothing that saves: film up to the Save button, and say in the report which
-tests cover the rest.
+The runner can't run anything else, including Laravel for Rust. If an app can't
+be pointed at another database either, the choice is their running app or nothing
+that saves: film up to the Save button, and say in the report which tests cover
+the rest.
 
 If only their running app has the right data for one picture, you can take that
 one there. Look only, and say so in the caption.
@@ -211,7 +233,9 @@ Include:
   confirmation. Conventions get broken there too
 - a **clip** where something moves or saves, 5 to 15 seconds each, and a
   **screenshot** everywhere else
-- one ring per picture, on the thing the reader should look at
+- one ring per picture, on the thing the reader should look at. In a tightly
+  packed list, leave its label empty and let the caption explain, as the label
+  would cover the next row
 
 Convert each clip, then `trash` the webm. `-ss 0.6` cuts the start, which can
 still show the ring from the screenshot before it. Nothing happens in a clip's
@@ -284,6 +308,8 @@ Then `uv run <skill>/report.py <report>/report.yaml`.
 
 - Only claim what a picture, a test or the code shows. Run the tests again
   before you write how many pass.
+- In the YAML, put quotes round any text that has a colon and a space in it, or
+  starts with a backtick.
 - Most steps need one or two notes. A step with nothing to explain needs none.
 - Put the steps in the order the data moves: usually the database, then what
   fills it, then the screens in the order someone would use them.
